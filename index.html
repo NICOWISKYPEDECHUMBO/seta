@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Controle de Guias / Remessas</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="title">
+          <h1>Controle de Guias / Remessas</h1>
+          <p class="subtitle">Cole GUIAS (detalhado) e/ou SADT (status). O sistema cruza por Nº Guia.</p>
+        </div>
+        <div class="actions">
+          <button id="btnOpenGuias" class="btn primary">Importar GUIAS</button>
+          <button id="btnOpenSadt" class="btn">Importar SADT</button>
+          <button id="btnExport" class="btn">Baixar JSON</button>
+          <label class="btn file">
+            Importar JSON
+            <input id="fileImport" type="file" accept="application/json" />
+          </label>
+          <button id="btnClear" class="btn danger">Zerar tudo</button>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <div class="cardHead">
+            <h2>Resumo</h2>
+            <div id="toast" class="toast" aria-live="polite"></div>
+          </div>
+          <div class="kpis">
+            <div class="kpi">
+              <div class="kpiLabel">Total (GUIAS)</div>
+              <div id="kpiTotal" class="kpiValue">R$ 0,00</div>
+            </div>
+            <div class="kpi">
+              <div class="kpiLabel">Pago (cruzado SADT)</div>
+              <div id="kpiPago" class="kpiValue">R$ 0,00</div>
+            </div>
+            <div class="kpi">
+              <div class="kpiLabel">Falta</div>
+              <div id="kpiFalta" class="kpiValue">R$ 0,00</div>
+            </div>
+          </div>
+          <div class="split">
+            <div>
+              <h3>Status (SADT)</h3>
+              <div id="statusCounts" class="chips"></div>
+            </div>
+            <div>
+              <h3>Situação da guia</h3>
+              <div id="situacaoCounts" class="chips"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="cardHead">
+            <h2>Totais por Remessa</h2>
+            <div class="hint">Total = soma valores das GUIAS. Pago/Falta cruzando SADT (Pago).</div>
+          </div>
+          <div class="tableWrap">
+            <table class="table" id="tblRemessas">
+              <thead>
+                <tr>
+                  <th>Remessa</th>
+                  <th class="num">Total</th>
+                  <th class="num">Pago</th>
+                  <th class="num">Falta</th>
+                  <th class="num">Qtd Guias</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card full">
+          <div class="cardHead">
+            <h2>GUIAS (Detalhado)</h2>
+            <div class="row">
+              <input id="search" class="input" placeholder="Filtrar por qualquer coisa (guia, nome, remessa, exame, fonte, status...)" />
+              <span id="countGuias" class="muted"></span>
+            </div>
+          </div>
+          <div class="tableWrap">
+            <table class="table" id="tblGuias">
+              <thead>
+                <tr>
+                  <th>Nº Guia</th>
+                  <th>Remessa</th>
+                  <th>Nome</th>
+                  <th>Exame/Descrição</th>
+                  <th class="num">Valor</th>
+                  <th>Fonte</th>
+                  <th>Situação</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card full">
+          <div class="cardHead">
+            <h2>SADT (Status Importado)</h2>
+            <div class="hint">Aqui aparece TUDO que você colar do SADT, mesmo sem remessa.</div>
+            <span id="countSadt" class="muted"></span>
+          </div>
+          <div class="tableWrap">
+            <table class="table" id="tblSadt">
+              <thead>
+                <tr>
+                  <th>Nº Guia</th>
+                  <th>Nome</th>
+                  <th>Situação</th>
+                  <th>Status</th>
+                  <th>Remessa</th>
+                  <th>Lote</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <!-- Modal -->
+      <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modalBox">
+          <div class="modalHead">
+            <h3 id="modalTitle">Importar</h3>
+            <button id="btnCloseModal" class="btn">Fechar</button>
+          </div>
+          <p class="hint" id="modalHint"></p>
+          <textarea id="pasteArea" class="textarea" placeholder="Cole aqui..."></textarea>
+          <div class="modalActions">
+            <button id="btnClearPaste" class="btn">Limpar texto</button>
+            <button id="btnImport" class="btn primary">Importar</button>
+          </div>
+          <div id="modalDiag" class="diag"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
